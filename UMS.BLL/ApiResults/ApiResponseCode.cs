@@ -1,10 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace UMS.BLL.ApiResults
+﻿namespace UMS.BLL.ApiResults
 {
-    internal class ApiResponseCode
+    public enum ApiResponseCode
     {
+        Success = 200,
+        Created = 201,
+        NoContent = 204,
+        BadRequest = 400,
+        Unauthorized = 401,
+        Forbidden = 403,
+        NotFound = 404,
+        InternalServerError = 500
     }
 }
