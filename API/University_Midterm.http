@@ -1,0 +1,103 @@
+@host = https://localhost:7143
+@parent1 = 1
+@parent2 = 2
+@student1 = 1
+
+### 1. Empty GET - Expected 204
+GET {{host}}/api/Students
+X-Tenant-Id: 1
+
+### 2. Add Student - Expected 201
+POST {{host}}/api/Students
+Content-Type: application/json
+X-Tenant-Id: 1
+
+{
+    "id": 0,
+    "fname": "Sara",
+    "lname": "Ahmad",
+    "parentID": {{parent1}}
+}
+
+### 3. Get All - Expected 200
+GET {{host}}/api/Students
+X-Tenant-Id: 1
+
+### 4. Get By ID - Expected 200
+GET {{host}}/api/Students/{{student1}}
+X-Tenant-Id: 1
+
+### 5. Update - Expected 204
+PUT {{host}}/api/Students/{{student1}}
+Content-Type: application/json
+X-Tenant-Id: 1
+
+{
+    "fname": "Sara",
+    "lname": "Ali",
+    "parentID": {{parent1}}
+}
+
+### 6. Upsert Insert - Expected 201
+POST {{host}}/api/Students/upsert
+Content-Type: application/json
+X-Tenant-Id: 1
+
+{
+    "id": 0,
+    "fname": "Maya",
+    "lname": "Hassan",
+    "parentID": {{parent1}}
+}
+
+### 7. Upsert Update - Expected 204
+POST {{host}}/api/Students/upsert
+Content-Type: application/json
+X-Tenant-Id: 1
+
+{
+    "id": {{student1}},
+    "fname": "Sara",
+    "lname": "Omar",
+    "parentID": {{parent1}}
+}
+
+### 8. Tenant 2 has no students - Expected 204
+GET {{host}}/api/Students
+X-Tenant-Id: 2
+
+### 9. Tenant 2 tries to access Tenant 1 - Expected 404
+GET {{host}}/api/Students/{{student1}}
+X-Tenant-Id: 2
+
+### 10. Add Student for Tenant 2 - Expected 201
+POST {{host}}/api/Students
+Content-Type: application/json
+X-Tenant-Id: 2
+
+{
+    "id": 0,
+    "fname": "Ali",
+    "lname": "Hassan",
+    "parentID": {{parent2}}
+}
+
+### 11. Wrong parent tenant - Expected 400
+POST {{host}}/api/Students
+Content-Type: application/json
+X-Tenant-Id: 1
+
+{
+    "id": 0,
+    "fname": "Test",
+    "lname": "Student",
+    "parentID": {{parent2}}
+}
+
+### 12. Delete Student - Expected 204
+DELETE {{host}}/api/Students/{{student1}}
+X-Tenant-Id: 1
+
+### 13. Get deleted Student - Expected 404
+GET {{host}}/api/Students/{{student1}}
+X-Tenant-Id: 1
