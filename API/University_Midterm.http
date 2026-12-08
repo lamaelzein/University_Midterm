@@ -1,0 +1,6 @@
+@University_Midterm_HostAddress = http://localhost:5206
+
+GET {{University_Midterm_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
